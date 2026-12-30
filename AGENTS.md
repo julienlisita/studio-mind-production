@@ -40,8 +40,8 @@ Detailed rules are defined in `docs/RULES.md`.
 - Use Tailwind CSS for layout and responsive design.
 - Use co-located CSS files for colors, borders, typography, visual effects, and interactive states.
 - Use design tokens defined in `src/app/globals.css`. Avoid hardcoded hexadecimal colors and Tailwind color classes.
-- Scroll-reveal animations use the primitives in `src/components/animations/` (`Reveal`, `RevealGroup` / `RevealItem`, `useGatedInView`) with the constants from `src/lib/motion.ts`. Use one animation layer per element and never nest primitives on the same content.
-- Server Actions are defined in `actions.ts` near their route, validate inputs with Zod, call a service, and use `redirect()` when necessary.
+- Scroll-reveal animations use the primitives in `src/components/animations/` (`Reveal`, `PhotoReveal`, `useGatedInView`) with the constants from `src/lib/motion.ts`. Use one animation layer per element and never nest primitives on the same content.
+- Server Actions are defined in `actions.ts` near their route, validate inputs with Zod, call a service, then use `redirect()` or return a status.
 - Use the App Router exclusively. The Pages Router is not allowed.
 - Never invent content (prices, artists, credits, dates, equipment): see `handoff/07-a-finaliser.md`.
 - Follow Conventional Commits: `type(scope): message`, with one logical change per commit.

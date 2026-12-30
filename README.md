@@ -20,9 +20,9 @@ Define them in a `.env` file (never commit it).
 | Variable                     | Required      | Description                                                                                                  |
 | ---------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------ |
 | `NEXT_PUBLIC_SITE_URL`       | Production    | Public site URL, without trailing slash (canonicals, Open Graph, sitemap, robots); must be set at build time |
-| `BREVO_API_KEY`              | Email sending | Brevo API key; without it, emails are skipped and a warning is logged                                        |
+| `BREVO_API_KEY`              | Email sending | Brevo API key; without it, the contact form reports a failure and offers the e-mail address                  |
 | `MAIL_SENDER_EMAIL`          | Email sending | Sender address, validated in Brevo                                                                           |
-| `CONTACT_NOTIFICATION_EMAIL` | Email sending | Recipient of contact messages (`ADMIN_NOTIFICATION_EMAIL` is used as a fallback)                             |
+| `CONTACT_NOTIFICATION_EMAIL` | Optional      | Recipient of contact messages (then `ADMIN_NOTIFICATION_EMAIL`, then the studio address in `data/site.ts`)   |
 
 ## Scripts
 
@@ -37,10 +37,17 @@ Define them in a `.env` file (never commit it).
 | `check-format` | Prettier: check only           |
 | `check-types`  | TypeScript check               |
 
+## Missing content
+
+Content the studio has not provided yet (prices, artist names, catalogue, legal details…) is never invented. In development it shows as a dashed `[label]`; in production the element is hidden.
+
+- Texts, links, prices and answers: `src/data/`.
+- Catalogue: `catalog` in `src/data/portfolio.ts`. While it is empty, production hides the whole catalogue section.
+
 ## Before publishing
 
-- Complete the legal pages (`src/screens/legal/`), which still contain placeholders.
-- Add the social image `public/og-image.jpg` (1200×630).
-- Set `NEXT_PUBLIC_SITE_URL` and the email variables.
+- Complete the legal notice and privacy policy (`src/screens/LegalNoticeScreen.tsx`, `PrivacyScreen.tsx`). This blocks publication of the contact form.
+- Set `NEXT_PUBLIC_SITE_URL` and the email variables, then send a real test message.
+- Get the written consent of the people shown in the photos.
 
 See `docs/RULES.md` and `docs/ARCHITECTURE.md`.

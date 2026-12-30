@@ -29,7 +29,7 @@ Use **component-level CSS files** (e.g. `Button.css`) for colors, borders, shado
 ## 2. File and folder structure
 
 - Do not rename or move the existing top-level folders: `src/app`, `src/components`, `src/screens`, `src/server`, `src/lib`, `src/config`, `src/types`, `src/utils`, `public`.
-- Static content, when added, lives in `src/data/`.
+- Static content lives in `src/data/`.
 - App Router routes live under `src/app/` only.
 - Screen components live in `src/screens/`, use the `*Screen.tsx` suffix and contain UI composition only.
 - Server-side code lives in `src/server/services/`.
@@ -47,7 +47,7 @@ Use **component-level CSS files** (e.g. `Button.css`) for colors, borders, shado
 
 ## 4. Forms and server actions
 
-- Server actions receive `FormData`, validate with **Zod**, call a service, then `redirect()`.
+- Server actions receive `FormData`, validate with **Zod**, call a service, then `redirect()` or return a status the form displays. Never report success if the service failed.
 - Do not introduce another validation library.
 - Secrets are read from environment variables, in server code only.
 
