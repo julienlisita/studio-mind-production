@@ -1,0 +1,38 @@
+.legal {
+  min-height: 70vh;
+  padding: calc(var(--header-height) + 56px) 24px 96px;
+  background: var(--color-anthracite);
+  color: var(--color-text-soft);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.legal h1 {
+  color: var(--color-white);
+  hyphens: auto;
+}
+
+.legal h2 {
+  margin: 44px 0 12px;
+  color: var(--color-white);
+  font-size: 22px;
+  font-stretch: 112%;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.legal p + p,
+.legal ul,
+.legal p + .pending {
+  margin-top: 14px;
+}
+
+.legal ul {
+  padding-left: 20px;
+  list-style: square;
+}
+
+.legal a {
+  text-decoration: underline 2px var(--color-blue);
+  text-underline-offset: 4px;
+}

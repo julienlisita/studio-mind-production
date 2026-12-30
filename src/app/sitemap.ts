@@ -1,26 +1,11 @@
-// src/app/sitemap.ts
-
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/config/site';
-
-type Entry = {
-  path: string;
-  changeFrequency: NonNullable<MetadataRoute.Sitemap[number]['changeFrequency']>;
-  priority: number;
-};
-
-// Public static pages.
-const entries: Entry[] = [
-  { path: '/', changeFrequency: 'monthly', priority: 1.0 },
-  { path: '/contact', changeFrequency: 'monthly', priority: 0.7 },
-  { path: '/legal/imprint', changeFrequency: 'yearly', priority: 0.3 },
-  { path: '/legal/privacy', changeFrequency: 'yearly', priority: 0.3 },
-];
+import { legalPages, navigation } from '@/data/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return entries.map(({ path, changeFrequency, priority }) => ({
-    url: path === '/' ? SITE_URL : `${SITE_URL}${path}`,
-    changeFrequency,
-    priority,
-  }));
+  return [
+    { url: SITE_URL, priority: 1 },
+    ...navigation.map((page) => ({ url: `${SITE_URL}${page.href}`, priority: 0.8 })),
+    ...legalPages.map((page) => ({ url: `${SITE_URL}${page.href}`, priority: 0.2 })),
+  ];
 }
