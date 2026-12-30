@@ -1,56 +1,39 @@
-/* src/components/ui/Button.css */
-
 .btn {
-  @apply inline-block px-6 py-3 text-sm font-semibold rounded-[15px] transition-colors duration-200;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  box-sizing: border-box;
+  min-height: 56px;
+  padding: 0 26px;
+  border: 0;
+  background: var(--color-blue);
+  color: var(--color-on-blue);
+  font-size: 17px;
+  font-weight: 700;
+  transition: background-color 0.2s;
 }
 
-.btn.primary {
-  border: 2px solid transparent;
-  background-color: var(--btn-primary-bg);
-  color: var(--btn-primary-text);
-  transition:
-    background-color 0.3s,
-    color 0.3s,
-    border-color 0.3s;
-}
-.btn.primary:hover {
-  background-color: var(--btn-primary-hover-bg);
-  color: var(--btn-primary-hover-text);
-  border-color: var(--btn-primary-hover-border);
+.btn:hover {
+  background: var(--color-blue-hover);
+  color: var(--color-on-blue);
 }
 
-.btn.secondary {
-  background-color: var(--btn-secondary-bg);
-  color: var(--btn-secondary-text);
-  border: 2px solid var(--btn-secondary-border);
-}
-.btn.secondary:hover {
-  background-color: var(--btn-secondary-hover-bg);
-  color: var(--btn-secondary-hover-text);
-  border: 2px solid var(--btn-secondary-hover-border);
+.btn svg {
+  transition: transform 0.25s;
 }
 
-.btn.glasslight {
-  background-color: var(--btn-glasslight-bg);
-  color: var(--btn-glasslight-text);
-  border: 1px solid var(--btn-glasslight-border);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  transition: all 0.25s ease;
-}
-
-.btn.glasslight:hover {
-  background-color: var(--btn-glasslight-hover-bg);
-  color: var(--btn-glasslight-hover-text);
-  border-color: var(--btn-glasslight-hover-border);
-}
-
-.btn.glasslight:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px var(--btn-glasslight-focus-ring);
+.btn:hover svg {
+  transform: translateX(5px);
 }
 
 .btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+  cursor: progress;
+  opacity: 0.7;
+}
+
+@media (min-width: 1081px) {
+  .btn {
+    justify-content: center;
+  }
 }

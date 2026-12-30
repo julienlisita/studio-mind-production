@@ -1,0 +1,16 @@
+/*
+ * Sans mouvement réduit uniquement : sinon la photo reste affichée.
+ * Masquée, la photo garde 1 px visible : entièrement rognée, elle ne serait
+ * pas préchargée par le navigateur.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .photo-reveal > * {
+    transition: clip-path 0.9s var(--ease-smp);
+    clip-path: inset(0);
+  }
+
+  .photo-reveal[data-hidden='true'] > * {
+    transition: none;
+    clip-path: inset(0 0 calc(100% - 1px) 0);
+  }
+}

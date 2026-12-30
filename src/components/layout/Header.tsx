@@ -1,160 +1,158 @@
-// src/components/layout/Header.tsx
-
 'use client';
 
-import Link from 'next/link';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
-import { Menu, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import Button from '@/components/ui/Button';
+import { externalProps } from '@/components/ui/links';
+import { images } from '@/data/images';
+import { links, navigation, site } from '@/data/site';
+import { useMediaQuery } from '@/lib/useMediaQuery';
 import './Header.css';
 
-const NAV_ITEMS = [
-  { href: '/', label: 'Accueil' },
-  { href: '/contact', label: 'Contact' },
-];
+const SCROLL_THRESHOLD = 90;
+
+const subscribeScroll = (onChange: () => void) => {
+  window.addEventListener('scroll', onChange, { passive: true });
+  return () => window.removeEventListener('scroll', onChange);
+};
 
 export default function Header() {
-  const [isOpen, setIsOpen] = useState(false);
-  const btnRef = useRef<HTMLButtonElement>(null);
-  const menuRef = useRef<HTMLElement>(null); // <nav> maintenant
   const pathname = usePathname();
+  const wide = useMediaQuery('(min-width: 1081px)');
+  const scrolled = useSyncExternalStore(
+    subscribeScroll,
+    () => window.scrollY > SCROLL_THRESHOLD,
+    () => false
+  );
+  const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
-  const toggleMenu = () => setIsOpen((p) => !p);
-  const closeMenu = () => setIsOpen(false);
-
-  // Esc pour fermer
-  useEffect(() => {
-    if (!isOpen) return; // on ne fait rien si le menu est fermé
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        closeMenu();
-        btnRef.current?.focus(); // on remet le focus sur le bouton burger
-      }
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [isOpen]);
-
-  // Fermer si clic en dehors
-  useEffect(() => {
-    if (!isOpen) return; // on ne fait rien si le menu est fermé
-    const onClickOutside = (e: MouseEvent) => {
-      const target = e.target as Node;
-      if (
-        // la ref est bien attachée.
-        menuRef.current &&
-        //  le clic ne s’est pas produit dans le menu.
-        !menuRef.current.contains(target) &&
-        // le clic ne vient pas du bouton burger
-        target !== btnRef.current
-      ) {
-        closeMenu();
-      }
-    };
-    document.addEventListener('mousedown', onClickOutside);
-    return () => document.removeEventListener('mousedown', onClickOutside);
-  }, [isOpen]);
-
-  // Fermer le menu quand la route change
-  const [lastPathname, setLastPathname] = useState(pathname);
-  if (pathname !== lastPathname) {
-    setLastPathname(pathname);
-    closeMenu();
+  // Fermeture au changement de page ou au passage en version ordinateur.
+  const context = `${pathname}|${wide}`;
+  const [lastContext, setLastContext] = useState(context);
+  if (context !== lastContext) {
+    setLastContext(context);
+    setOpen(false);
   }
 
-  // Bloquer le scroll du body quand le menu mobile est ouvert
+  // Menu ouvert : page non défilable, contenu et pied de page inertes.
   useEffect(() => {
-    const html = document.documentElement; // plus sûr que body seul
-    const body = document.body;
+    if (!open) return;
+    const outside = document.querySelectorAll<HTMLElement>('main, footer');
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setOpen(false);
+      buttonRef.current?.focus();
+    };
 
-    if (isOpen) {
-      const scrollY = window.scrollY;
-      html.style.overflow = 'hidden';
-      body.style.position = 'fixed';
-      body.style.top = `-${scrollY}px`;
-      body.style.width = '100%';
-      return () => {
-        html.style.overflow = '';
-        body.style.position = '';
-        body.style.top = '';
-        body.style.width = '';
-        window.scrollTo(0, scrollY); // restaure la position précédente
-      };
-    }
-  }, [isOpen]);
+    document.documentElement.style.overflow = 'hidden';
+    outside.forEach((element) => (element.inert = true));
+    document.addEventListener('keydown', onKeyDown);
 
-  const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
-  const linkProps = (href: string) => (isActive(href) ? { 'aria-current': 'page' as const } : {});
+    return () => {
+      document.documentElement.style.overflow = '';
+      outside.forEach((element) => (element.inert = false));
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open]);
+
+  const close = () => setOpen(false);
+  const current = (href: string) => (pathname === href ? ('page' as const) : undefined);
+  const pages = navigation.filter((item) => item.href !== '/contact');
+  const logo = images.logoStudioMindSmall;
 
   return (
-    <header className="site-header">
-      {/* Logo (lien vers l’accueil) */}
-      <Link href="/" aria-label="Accueil" className="logo-wrapper">
-        <Image
-          src="/images/logo-dark.png"
-          alt="Logo du site"
-          width={226}
-          height={100}
-          className="h-full w-auto"
-          priority
-        />
-      </Link>
+    <header className="site-header" data-solid={scrolled || open}>
+      <div className="wrap site-header__bar">
+        <Link
+          href="/"
+          aria-label={`${site.name}, accueil`}
+          onClick={close}
+          className="leading-none"
+        >
+          <Image
+            src={logo.src}
+            alt="Studio Mind"
+            width={140}
+            height={53}
+            loading="eager"
+            className="h-[45px] w-[118px] object-contain bureau:h-[53px] bureau:w-[140px]"
+          />
+        </Link>
 
-      {/* Nav desktop */}
-      <nav className="main-nav hidden lg:block" aria-label="Navigation principale">
-        <ul className="nav-list">
-          {NAV_ITEMS.map((item) => (
-            <li key={item.href}>
-              <Link className="nav-link" href={item.href} {...linkProps(item.href)}>
-                {item.label}
-              </Link>
-            </li>
+        <nav aria-label="Navigation principale" className="site-header__nav">
+          {pages.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="nav"
+              aria-current={current(item.href)}
+            >
+              {item.label}
+            </Link>
           ))}
-        </ul>
-      </nav>
+          <Button
+            href="/contact"
+            arrow={false}
+            className="site-header__contact"
+            aria-current={current('/contact')}
+          >
+            Contact
+          </Button>
+        </nav>
 
-      {/* Bouton burger */}
-      <button
-        ref={btnRef}
-        className="menu-toggle lg:hidden"
-        onClick={toggleMenu}
-        aria-label={isOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-        aria-expanded={isOpen}
-        aria-controls="mobile-nav"
-        type="button"
-      >
-        {isOpen ? (
-          <X className="icon" aria-hidden="true" />
-        ) : (
-          <Menu className="icon" aria-hidden="true" />
-        )}
-      </button>
+        <button
+          ref={buttonRef}
+          type="button"
+          className="burger"
+          onClick={() => setOpen((value) => !value)}
+          aria-expanded={open}
+          aria-controls="menu-mobile"
+          aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
+        >
+          <span />
+          <span />
+        </button>
+      </div>
 
-      {/* Menu mobile */}
-      <nav
-        ref={menuRef}
-        id="mobile-nav"
-        className={`mobile-menu ${isOpen ? 'open' : ''}`}
-        aria-label="Navigation principale mobile"
-        hidden={!isOpen}
-        aria-hidden={!isOpen}
-        {...(!isOpen ? { inert: true } : {})}
-      >
-        <ul className="mobile-list">
-          {NAV_ITEMS.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                onClick={closeMenu}
-                className="mobile-link"
-                {...linkProps(item.href)}
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+      <nav id="menu-mobile" className="mobile-menu" data-open={open} aria-label="Menu mobile">
+        {pages.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            onClick={close}
+            className="title title-compact mobile-menu__link"
+            aria-current={current(item.href)}
+          >
+            {item.label}
+          </Link>
+        ))}
+        <Button
+          href="/contact"
+          className="mt-8 w-full"
+          onClick={close}
+          aria-current={current('/contact')}
+        >
+          Parlons de votre projet
+        </Button>
+        <div className="mt-5 flex flex-col items-start text-base">
+          <a href={site.phone.href} className="nav py-2.5 text-xl font-bold">
+            {site.phone.label}
+          </a>
+          <a href={links.maps.place} className="nav py-2.5" {...externalProps}>
+            {site.address.street}, {site.address.postalCode} {site.address.city}
+          </a>
+        </div>
+        <div className="mt-1 flex gap-7 text-base">
+          <a className="nav py-2.5" href={links.studio.instagram} {...externalProps}>
+            Instagram
+          </a>
+          <a className="nav py-2.5" href={links.studio.facebook} {...externalProps}>
+            Facebook
+          </a>
+        </div>
       </nav>
     </header>
   );

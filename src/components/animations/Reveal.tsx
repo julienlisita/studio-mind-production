@@ -135,16 +135,13 @@ type RevealVariantsOptions = {
   x: number;
   scale?: number;
   duration: number;
-  /**
-   * Délai propre à l'élément. À OMETTRE pour un `RevealItem` : une clé `delay`
-   * (même à 0) écraserait le délai calculé par le groupe (stagger).
-   */
+  /** Délai propre à l'élément. */
   delay?: number;
   reduced: boolean;
 };
 
 /**
- * Variants partagés par `Reveal` et `RevealItem` :
+ * Variants de `Reveal` :
  * - `hidden`  masqué instantanément ;
  * - `visible` apparition (fondu + translation) ;
  * - `shown`   révélation immédiate (focus clavier).
@@ -225,7 +222,7 @@ export type RevealProps<T extends MotionTag = 'div'> = RevealOwnProps<T> &
  *
  * Un élément masqué qui reçoit le focus clavier devient visible immédiatement.
  *
- * Ne pas imbriquer un Reveal dans un autre Reveal / RevealGroup sur le même
+ * Ne pas imbriquer un Reveal dans un autre Reveal / PhotoReveal sur le même
  * contenu : une seule couche d'animation par élément.
  *
  * @example
@@ -259,7 +256,8 @@ export default function Reveal<T extends MotionTag = 'div'>({
   };
 
   let state = 'visible';
-  if (isHidden) state = focused ? 'shown' : 'hidden';
+  // Mouvement réduit : aucune révélation, le contenu reste affiché.
+  if (isHidden && !reduced) state = focused ? 'shown' : 'hidden';
 
   return (
     <Component

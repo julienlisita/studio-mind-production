@@ -1,0 +1,11 @@
+/* `:where` : spécificité nulle, les classes utilitaires et de composant priment. */
+:where(.photo) {
+  object-fit: cover;
+  object-position: var(--pos-mobile, 50% 50%);
+}
+
+@media (min-width: 1081px) {
+  :where(.photo) {
+    object-position: var(--pos, 50% 50%);
+  }
+}

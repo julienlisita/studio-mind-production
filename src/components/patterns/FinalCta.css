@@ -1,0 +1,11 @@
+.final-cta {
+  position: relative;
+  overflow: hidden;
+}
+
+.final-cta__text {
+  margin-bottom: 28px;
+  color: var(--color-text);
+  font-size: 19px;
+  line-height: 1.55;
+}

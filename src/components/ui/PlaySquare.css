@@ -1,0 +1,21 @@
+.play-square {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  background: var(--color-blue);
+  color: var(--color-on-blue);
+  transition: background-color 0.2s;
+}
+
+a:hover .play-square {
+  background: var(--color-blue-hover);
+}
+
+@media (min-width: 701px) {
+  .play-square {
+    width: 64px;
+    height: 64px;
+  }
+}

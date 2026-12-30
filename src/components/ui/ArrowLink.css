@@ -1,0 +1,31 @@
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  border-bottom: 2px solid var(--color-blue);
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.arrow-link svg {
+  transition: transform 0.25s;
+}
+
+.arrow-link:hover svg {
+  transform: translateX(5px);
+}
+
+.arrow-link--subtle {
+  border-color: var(--color-line-strong);
+}
+
+.arrow-link--dark,
+.arrow-link--dark:hover {
+  border-color: var(--color-black);
+  color: var(--color-black);
+}
+
+.arrow-link--dark:hover {
+  border-color: var(--color-line-strong);
+}

@@ -1,44 +1,23 @@
-// src/app/metadata.ts
-
+import type { Metadata } from 'next';
 import { SITE_URL } from '@/config/site';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Studio Mind Production',
-  description: 'Donnez vie à votre son. Studio d’enregistrement à Villegouge.',
+export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  alternates: {
-    canonical: '/',
-  },
-  openGraph: {
-    title: 'Studio Mind Production',
-    description: 'Donnez vie à votre son. Studio d’enregistrement à Villegouge.',
-    url: '/',
-    type: 'website',
-    images: [
-      {
-        url: '/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Studio Mind Production',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Studio Mind Production',
-    description: 'Donnez vie à votre son. Studio d’enregistrement à Villegouge.',
-    images: ['/og-image.jpg'],
-  },
+  ...pageMetadata({
+    title: 'Studio Mind Production — Studio d’enregistrement en Gironde',
+    description:
+      'Enregistrement, mixage, mastering et production musicale à Villegouge, près de Libourne. Studio Mind Production : donnez vie à votre son.',
+    path: '/',
+  }),
   icons: {
     icon: [
-      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon-16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon.ico', sizes: 'any' },
     ],
     apple: { url: '/apple-touch-icon.png', sizes: '180x180' },
   },
   manifest: '/site.webmanifest',
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: 'default',
-  },
 };
