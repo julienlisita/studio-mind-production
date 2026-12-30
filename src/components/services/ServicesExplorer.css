@@ -1,0 +1,146 @@
+.orientation {
+  min-width: 0;
+  flex-basis: 100%;
+  border-top: 1px solid var(--color-black);
+}
+
+.orientation__row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 32px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-black);
+  color: var(--color-black);
+  transition:
+    padding 0.3s var(--ease-smp),
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.orientation__row:hover,
+.orientation__row:focus-visible {
+  padding-inline: 22px;
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.orientation__phrase {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.orientation__target {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.services {
+  background: var(--color-night);
+}
+
+.services__list {
+  border-bottom: 1px solid var(--color-line-medium);
+}
+
+.service {
+  border-top: 1px solid var(--color-line-medium);
+}
+
+.service__button {
+  display: block;
+  width: 100%;
+  padding: 22px 0 20px;
+  font-size: clamp(25px, 7.4vw, 46px);
+  line-height: 1.05;
+  text-align: left;
+  transition: color 0.25s;
+}
+
+.service__button:hover {
+  color: var(--color-blue-link);
+}
+
+.service[data-open='true'] .service__button {
+  color: var(--color-blue);
+}
+
+.service__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.5s var(--ease-smp),
+    opacity 0.4s,
+    visibility 0.4s;
+}
+
+.service[data-open='true'] .service__panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+.service__text {
+  max-width: 540px;
+  color: var(--color-text);
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.service__audience {
+  max-width: 540px;
+  margin-top: 14px;
+  color: var(--color-silver);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.services__preview {
+  display: none;
+}
+
+.services__photo {
+  transition: opacity 0.7s ease;
+}
+
+@media (min-width: 1081px) {
+  .orientation {
+    flex: 2 1 640px;
+  }
+
+  .orientation__row {
+    flex-direction: row;
+    align-items: center;
+    padding: 22px 0;
+  }
+
+  .orientation__phrase {
+    font-size: 25px;
+  }
+
+  .orientation__target {
+    font-size: 17px;
+  }
+
+  .service__button {
+    padding: 24px 0 22px;
+    font-size: 44px;
+  }
+
+  .services__preview {
+    position: relative;
+    display: block;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--color-black);
+  }
+}
