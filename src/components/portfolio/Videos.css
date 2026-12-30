@@ -1,0 +1,144 @@
+.clips {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.clip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
+  height: clamp(300px, 78vw, 560px);
+  overflow: hidden;
+  padding: 22px;
+  background: var(--color-black);
+}
+
+.clip:hover {
+  color: var(--color-white);
+}
+
+.clip--extra {
+  margin-right: 48px;
+}
+
+.clip__photo {
+  object-position: 27% 50%;
+  filter: brightness(0.92);
+  transition:
+    transform 0.6s,
+    filter 0.3s;
+}
+
+.clip--extra .clip__photo {
+  object-position: 40% 50%;
+  filter: brightness(0.9) contrast(1.12);
+}
+
+.clip:hover .clip__photo,
+.clip:focus-visible .clip__photo {
+  filter: brightness(1);
+  transform: scale(1.03);
+}
+
+.clip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgb(var(--rgb-black) / 0.94) 0%,
+    rgb(var(--rgb-black) / 0.62) 30%,
+    rgb(var(--rgb-black) / 0) 68%
+  );
+}
+
+.clip__title,
+.clip__label {
+  position: relative;
+  z-index: 1;
+}
+
+.clip__title {
+  margin-left: -3px;
+  font-size: clamp(48px, 13vw, 84px);
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  white-space: nowrap;
+}
+
+.clip__label {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.video-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 40px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.video-row__detail {
+  margin-top: 5px;
+  color: var(--color-text);
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+@media (min-width: 1081px) {
+  .clips {
+    flex-direction: row;
+    gap: 24px;
+    margin-top: 52px;
+    margin-right: -64px;
+  }
+
+  .clip {
+    flex: 1 1 0;
+    gap: 20px;
+    min-width: 0;
+    height: 440px;
+    padding: 28px;
+  }
+
+  .clip--fragile {
+    flex-grow: 1.55;
+  }
+
+  .clip--extra {
+    margin-right: 0;
+  }
+
+  .clip__photo {
+    object-position: 0 50%;
+  }
+
+  .clip--extra .clip__photo {
+    object-position: 52% 50%;
+  }
+
+  .clip__title {
+    font-size: 72px;
+  }
+
+  .video-row {
+    padding: 24px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clip:hover .clip__photo {
+    transform: none;
+  }
+}

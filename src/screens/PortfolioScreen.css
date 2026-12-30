@@ -1,0 +1,29 @@
+.portrait {
+  position: relative;
+  height: clamp(400px, 112vw, 860px);
+  flex-basis: 100%;
+  background: var(--color-black);
+}
+
+.cover-caption {
+  margin-top: 14px;
+  color: var(--color-text-on-silver);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.cover-caption strong {
+  display: block;
+  color: var(--color-black);
+  font-size: 20px;
+  font-stretch: 112%;
+  font-weight: 800;
+}
+
+@media (min-width: 1081px) {
+  .portrait {
+    flex: 0 0 min(40%, 480px);
+    height: auto;
+    min-height: 600px;
+  }
+}

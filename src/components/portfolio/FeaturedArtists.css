@@ -1,0 +1,102 @@
+.artists {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.artists__card {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  background: var(--color-black);
+  transition: height 0.6s var(--ease-smp);
+}
+
+.artists__card[data-open='true'] {
+  height: clamp(440px, 116vw, 720px);
+}
+
+.artists__card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgb(var(--rgb-black) / 0.94) 0%,
+    rgb(var(--rgb-black) / 0.5) 34%,
+    rgb(var(--rgb-black) / 0) 62%
+  );
+  pointer-events: none;
+}
+
+.artists__button {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+}
+
+.artists__button:focus-visible {
+  outline-offset: -4px;
+}
+
+.artists__text {
+  position: absolute;
+  right: 24px;
+  bottom: 22px;
+  left: 24px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.artists__text a {
+  pointer-events: auto;
+}
+
+.artists__instrument {
+  margin-top: 6px;
+  color: var(--color-text-soft);
+  font-size: 16px;
+}
+
+.artists__details {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.5s var(--ease-smp),
+    opacity 0.4s,
+    visibility 0.4s;
+}
+
+.artists__card[data-open='true'] .artists__details {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (min-width: 1081px) {
+  .artists {
+    flex-direction: row;
+    height: 620px;
+  }
+
+  .artists__card,
+  .artists__card[data-open='true'] {
+    flex: 1 1 0;
+    min-width: 0;
+    height: auto;
+    transition: flex-grow 0.6s var(--ease-smp);
+  }
+
+  .artists__card[data-open='true'] {
+    flex-grow: 2.4;
+  }
+
+  .artists__text {
+    right: 28px;
+    bottom: 28px;
+    left: 28px;
+  }
+}

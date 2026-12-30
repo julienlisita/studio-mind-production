@@ -1,0 +1,250 @@
+/* Mobile : filtres défilant horizontalement. */
+.catalog__filters {
+  display: flex;
+  gap: 26px;
+  max-width: 100vw;
+  margin: 0 -24px;
+  overflow: auto hidden;
+  padding: 0 24px 12px;
+  scrollbar-width: none;
+}
+
+.catalog__filters::-webkit-scrollbar {
+  display: none;
+}
+
+.catalog__filter {
+  position: relative;
+  flex: none;
+  min-height: 56px;
+  border-bottom: 1px solid var(--color-line-strong);
+  color: var(--color-silver);
+  font-size: 19px;
+  font-weight: 650;
+  transition: color 0.2s;
+}
+
+.catalog__filter:hover,
+.catalog__filter[aria-pressed='true'] {
+  color: var(--color-white);
+}
+
+/* Curseur de console sous le filtre actif */
+.catalog__filter::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  left: 0;
+  width: 44px;
+  height: 18px;
+  background: linear-gradient(
+    90deg,
+    var(--color-blue) 20px,
+    var(--color-black) 20px,
+    var(--color-black) 24px,
+    var(--color-blue) 24px
+  );
+  opacity: 0;
+  transform: translateX(-14px);
+  transition:
+    opacity 0.25s,
+    transform 0.4s var(--ease-smp);
+}
+
+.catalog__filter[aria-pressed='true']::after {
+  opacity: 1;
+  transform: none;
+}
+
+.catalog__switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.catalog__switch-track {
+  position: relative;
+  width: 52px;
+  height: 2px;
+  background: var(--color-line-dashed);
+}
+
+.catalog__switch-track::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 0;
+  width: 14px;
+  height: 22px;
+  background: var(--color-silver-light);
+  transition:
+    left 0.3s var(--ease-smp),
+    background-color 0.3s;
+}
+
+.catalog__switch[aria-checked='true'] .catalog__switch-track::after {
+  left: 38px;
+  background: var(--color-blue);
+}
+
+.catalog__count {
+  margin: 22px 0 26px;
+  color: var(--color-silver);
+  font-size: 16px;
+}
+
+.catalog__empty {
+  padding: 64px 0;
+  border-block: 1px solid var(--color-line);
+}
+
+.catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 14px;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.project:first-child {
+  grid-column: span 2;
+}
+
+.project__cover {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.project__cover[data-empty='true'] {
+  padding: 14px;
+  border: 1px dashed var(--color-line-strong);
+}
+
+.project__number {
+  position: absolute;
+  top: -0.13em;
+  right: -0.04em;
+  color: rgb(var(--rgb-white) / 0.09);
+  font-size: 120px;
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.project:first-child .project__number {
+  font-size: clamp(250px, 72vw, 480px);
+}
+
+.project__slot {
+  position: relative;
+  color: var(--color-silver);
+  font-size: 15px;
+}
+
+.project__title {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.project:first-child .project__title {
+  font-size: 30px;
+}
+
+.project__artist {
+  margin-top: 5px;
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.project__credits {
+  margin-top: 3px;
+  color: var(--color-silver);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.project__link,
+.project__offline {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.project__link {
+  font-size: 16px;
+  font-weight: 650;
+  text-decoration: underline 2px var(--color-blue);
+  text-underline-offset: 7px;
+}
+
+.project__offline {
+  color: var(--color-silver);
+  font-size: 15px;
+}
+
+.project__player {
+  min-height: 96px;
+  margin-top: 16px;
+  padding: 14px 18px;
+  border: 1px dashed var(--color-line-strong);
+  color: var(--color-silver);
+  font-size: 16px;
+  text-align: left;
+}
+
+@media (min-width: 1081px) {
+  .catalog__filters {
+    flex-wrap: wrap;
+    gap: 4px 34px;
+    margin: 0;
+    overflow: visible;
+    padding: 0;
+    border-bottom: 1px solid var(--color-line-strong);
+  }
+
+  .catalog__filter {
+    border-bottom: 0;
+  }
+
+  .catalog__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 48px 24px;
+  }
+
+  .project:first-child {
+    grid-row: span 2;
+  }
+
+  .project__number {
+    font-size: 190px;
+  }
+
+  .project:first-child .project__number {
+    font-size: 470px;
+  }
+
+  .project__title {
+    font-size: 22px;
+  }
+
+  .project:first-child .project__title {
+    font-size: 36px;
+  }
+
+  .project__artist {
+    font-size: 17px;
+  }
+}

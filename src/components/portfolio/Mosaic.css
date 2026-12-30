@@ -1,0 +1,69 @@
+.mosaic {
+  --tile: 150px;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.mosaic__row {
+  display: flex;
+  flex: none;
+  width: max-content;
+  animation: mosaic 80s linear infinite;
+  will-change: transform;
+}
+
+.mosaic[data-paused='true'] .mosaic__row {
+  animation-play-state: paused;
+}
+
+.mosaic__tile {
+  position: relative;
+  display: block;
+  flex: none;
+  min-width: var(--tile);
+  height: var(--tile);
+  margin-right: 8px;
+  overflow: hidden;
+  background: var(--color-black);
+}
+
+.mosaic__tile img {
+  display: block;
+  width: var(--tile);
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  filter: grayscale(1) contrast(1.05);
+}
+
+.mosaic__tile[data-cover='true'] img {
+  width: auto;
+  filter: none;
+}
+
+@keyframes mosaic {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (min-width: 1081px) {
+  .mosaic {
+    --tile: 188px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mosaic__row {
+    animation: none;
+  }
+
+  .mosaic__toggle {
+    display: none;
+  }
+}
