@@ -8,26 +8,26 @@
  */
 
 // Courbe de décélération douce (courbe de Bézier cubique : x1, y1, x2, y2)
-export const EASE: readonly [number, number, number, number] = [0.22, 1, 0.36, 1];
+export const EASE: readonly [number, number, number, number] = [0.2, 0.7, 0.2, 1];
 
 // Durées en secondes
 export const DURATION = {
   fast: 0.3, // survols, bascules, petits retours visuels
   base: 0.65, // apparition standard
-  slow: 0.8, // mockups, grandes images
+  slow: 0.9, // dévoilement des photos
 } as const;
 
 // Distances de translation en pixels
 export const DISTANCE = {
   sm: 16,
-  md: 24,
+  md: 28,
   lg: 40,
 } as const;
 
-// Déclenchement au défilement : une seule fois, dès 20 % de l'élément visible
+// Déclenchement au défilement : une seule fois, dès 5 % de l'élément visible
 export const VIEWPORT: { once: boolean; amount: number } = {
   once: true,
-  amount: 0.2,
+  amount: 0.05,
 };
 
 // Apparitions successives (secondes) : pas entre éléments, et durée totale
