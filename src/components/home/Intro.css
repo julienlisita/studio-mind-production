@@ -1,0 +1,26 @@
+.intro {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-anthracite);
+}
+
+.intro__wave {
+  position: absolute;
+  bottom: -70px;
+  left: -60px;
+  width: 900px;
+  height: 420px;
+  fill: var(--color-watermark);
+}
+
+.intro__text {
+  color: var(--color-text-soft);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+@media (min-width: 1081px) {
+  .intro__text {
+    font-size: 19px;
+  }
+}

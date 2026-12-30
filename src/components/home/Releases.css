@@ -1,0 +1,190 @@
+.releases {
+  background: var(--color-night);
+}
+
+.releases__layout {
+  display: flex;
+  flex-direction: column;
+}
+
+.releases__content {
+  display: contents;
+}
+
+.releases__title {
+  order: 1;
+}
+
+.releases__intro {
+  order: 2;
+  max-width: 520px;
+  margin: 18px 0 30px;
+  color: var(--color-text-soft);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.releases__covers {
+  position: relative;
+  order: 3;
+  margin: 0 0 36px -24px;
+  padding-bottom: 76px;
+}
+
+.releases__cover-main {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+
+.releases__cover-second {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 172px;
+  height: 172px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.releases__cover-main,
+.releases__cover-second {
+  transition:
+    opacity 0.4s,
+    scale 0.5s;
+}
+
+/* Survol ou focus d'un titre : la pochette correspondante est mise en avant. */
+.releases__layout:has(.track:nth-child(1):is(:hover, :focus-visible)) .releases__cover-second {
+  opacity: 0.35;
+}
+
+.releases__layout:has(.track:nth-child(2):is(:hover, :focus-visible)) .releases__cover-main {
+  opacity: 0.35 !important;
+}
+
+.releases__layout:has(.track:nth-child(2):is(:hover, :focus-visible)) .releases__cover-second {
+  scale: 1.06;
+}
+
+.releases__list {
+  order: 4;
+  border-top: 1px solid var(--color-line);
+}
+
+.track {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.track__title {
+  font-size: 28px;
+  transition:
+    transform 0.3s,
+    color 0.2s;
+}
+
+.track:hover .track__title,
+.track:focus-visible .track__title {
+  color: var(--color-blue-link);
+  transform: translateX(12px);
+}
+
+.track__action {
+  display: inline-flex;
+  grid-row: 3;
+  align-items: center;
+  justify-self: start;
+  gap: 10px;
+  min-height: 32px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.track__detail {
+  color: var(--color-silver);
+  font-size: 16px;
+}
+
+.releases__projects {
+  margin-top: 64px;
+  padding-top: 36px;
+  border-top: 1px solid var(--color-line);
+}
+
+.releases__slot {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  border: 1px dashed var(--color-line-strong);
+  background: var(--color-anthracite);
+  color: var(--color-silver);
+  font-size: 14px;
+}
+
+.releases__slot-text {
+  color: var(--color-silver);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.releases__slot-text strong {
+  color: var(--color-white);
+  font-weight: 650;
+}
+
+@media (min-width: 1081px) {
+  .releases__layout {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 80px;
+  }
+
+  .releases__covers {
+    flex: 1 1 560px;
+    order: 0;
+    min-width: 0;
+    max-width: 640px;
+    margin: 0 0 0 -64px;
+    padding-bottom: 150px;
+  }
+
+  .releases__content {
+    display: block;
+    flex: 1 1 520px;
+    min-width: 0;
+  }
+
+  .releases__intro {
+    margin: 26px 0 30px;
+  }
+
+  .releases__cover-second {
+    right: -32px;
+    width: 270px;
+    height: 270px;
+  }
+
+  .track {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 24px;
+    padding: 22px 0;
+  }
+
+  .track__title {
+    font-size: 32px;
+  }
+
+  .track__action {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .releases__projects {
+    margin-top: 96px;
+  }
+}

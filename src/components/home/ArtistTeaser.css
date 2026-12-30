@@ -1,0 +1,29 @@
+.artist {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-stage);
+}
+
+.artist__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--color-stage) 4%, rgb(var(--rgb-stage) / 0) 48%);
+}
+
+.artist__text {
+  color: var(--color-text-soft);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+@media (min-width: 1081px) {
+  .artist__veil {
+    background:
+      linear-gradient(90deg, rgb(var(--rgb-stage) / 0) 62%, var(--color-stage) 100%),
+      linear-gradient(0deg, var(--color-stage) 0%, rgb(var(--rgb-stage) / 0) 22%);
+  }
+
+  .artist__text {
+    font-size: 19px;
+  }
+}
