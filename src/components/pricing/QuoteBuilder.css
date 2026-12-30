@@ -1,0 +1,119 @@
+.quote__legend {
+  display: block;
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.quote__need {
+  min-height: 56px;
+  padding: 12px 18px;
+  border: 1px solid var(--color-black);
+  font-size: 18px;
+  font-weight: 650;
+  text-align: left;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.quote__need:hover {
+  background: var(--color-text);
+}
+
+.quote__need[aria-pressed='true'] {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+/* Réglette de console */
+.quote__range {
+  display: block;
+  width: 100%;
+  height: 64px;
+  margin: 6px 0 2px;
+  appearance: none;
+  background: linear-gradient(var(--color-black), var(--color-black)) center / 100% 2px no-repeat;
+  cursor: pointer;
+}
+
+.quote__range::-webkit-slider-thumb {
+  width: 58px;
+  height: 34px;
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(
+    90deg,
+    var(--color-black) 27px,
+    var(--color-blue) 27px,
+    var(--color-blue) 31px,
+    var(--color-black) 31px
+  );
+}
+
+.quote__range::-moz-range-thumb {
+  width: 58px;
+  height: 34px;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(
+    90deg,
+    var(--color-black) 27px,
+    var(--color-blue) 27px,
+    var(--color-blue) 31px,
+    var(--color-black) 31px
+  );
+}
+
+.quote__range::-moz-range-track {
+  background: none;
+}
+
+.quote__scale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-text-on-silver);
+  font-size: 15px;
+}
+
+.quote__summary {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  min-width: 0;
+  margin: 0 -24px -84px;
+  padding: 28px 24px;
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.on-silver .quote__summary :focus-visible {
+  outline-color: var(--color-blue);
+}
+
+.quote__sentence {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+
+@media (min-width: 1081px) {
+  .quote__need {
+    min-height: 64px;
+  }
+
+  .quote__summary {
+    flex: 1 1 0;
+    margin: 0;
+    padding: 40px;
+  }
+
+  .quote__sentence {
+    font-size: 32px;
+  }
+}

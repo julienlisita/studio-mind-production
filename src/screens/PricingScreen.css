@@ -1,0 +1,35 @@
+.factors {
+  margin-top: 34px;
+  border-top: 1px solid var(--color-line-medium);
+}
+
+.factors > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px 40px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--color-line-medium);
+}
+
+.factors dt {
+  font-size: 22px;
+  font-stretch: 112%;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.factors dd {
+  color: var(--color-text-soft);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+@media (min-width: 1081px) {
+  .factors {
+    margin-top: 52px;
+  }
+
+  .factors > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+}
