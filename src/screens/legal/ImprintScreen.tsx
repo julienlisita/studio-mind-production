@@ -91,8 +91,6 @@ export default function ImprintScreen() {
           <p>
             Design & développement : <strong>Julien Lisita</strong>
             <br />
-            Iconographie : Lucide, Unsplash, Freepik
-            <br />
             Dernière mise à jour : {currentYear}
           </p>
         </SectionWrapper>

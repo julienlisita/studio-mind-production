@@ -1,31 +1,19 @@
 // src/screens/HomeScreen.tsx
+// Page d’attente : remplacée lors de l’intégration de la maquette.
 
-import AboutTeaser from '@/components/home/AboutTeaser';
-import Hero from '@/components/home/Hero';
-import ServicesTeaser from '@/components/home/ServicesTeaser';
-import Cta from '@/components/patterns/Cta';
-import Reveal from '@/components/animations/Reveal';
-
-import TestimonialsTeaserServer from '@/components/home/TestimonialsTeaserServer';
-import NewsTeaserServer from '@/components/home/NewsTeaserServer';
+import Section from '@/components/layout/Section';
+import SectionWrapper from '@/components/layout/SectionWrapper';
+import Button from '@/components/ui/Button';
+import PageTitle from '@/components/ui/PageTitle';
 
 export default function HomeScreen() {
   return (
-    <div>
-      <Hero />
-      <AboutTeaser />
-      <ServicesTeaser />
-      <TestimonialsTeaserServer />
-      <NewsTeaserServer />
-      <Reveal>
-        <Cta
-          title="Prêt à en savoir plus ?"
-          description="Contactez-nous dès aujourd’hui pour découvrir comment nous pouvons vous accompagner."
-          align="left"
-          primaryLabel="Nous contacter"
-          primaryHref="/contact"
-        />
-      </Reveal>
-    </div>
+    <Section>
+      <SectionWrapper className="flex flex-col items-center text-center">
+        <PageTitle>Studio Mind Production</PageTitle>
+        <p>Donnez vie à votre son</p>
+        <Button href="/contact">Parlons de votre projet</Button>
+      </SectionWrapper>
+    </Section>
   );
 }

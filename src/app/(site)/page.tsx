@@ -3,9 +3,9 @@
 import HomeScreen from '@/screens/HomeScreen';
 
 export const metadata = {
-  title: 'Accueil – Nom entreprise',
+  title: 'Studio Mind Production',
   description:
-    'Bienvenue sur notre site vitrine. Découvrez nos services et notre expertise au service de votre activité.',
+    'Studio Mind Production, studio d’enregistrement à Villegouge. Donnez vie à votre son.',
   alternates: {
     canonical: '/',
   },

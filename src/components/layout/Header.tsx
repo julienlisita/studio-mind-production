@@ -11,12 +11,6 @@ import './Header.css';
 
 const NAV_ITEMS = [
   { href: '/', label: 'Accueil' },
-  { href: '/about', label: 'À propos' },
-  { href: '/services', label: 'Services' },
-  { href: '/testimonials', label: 'Témoignages' },
-  { href: '/news', label: 'Actualités' },
-  { href: '/recruitment', label: 'Recrutement' },
-  { href: '/reservations', label: 'Réservations' },
   { href: '/contact', label: 'Contact' },
 ];
 

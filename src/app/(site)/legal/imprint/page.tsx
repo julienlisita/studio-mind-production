@@ -3,7 +3,7 @@
 import ImprintScreen from '@/screens/legal/ImprintScreen';
 
 export const metadata = {
-  title: 'Mentions légales – Nom entreprise',
+  title: 'Mentions légales – Studio Mind Production',
   description:
     'Informations légales concernant l’éditeur du site, l’hébergement et la propriété intellectuelle.',
   alternates: {

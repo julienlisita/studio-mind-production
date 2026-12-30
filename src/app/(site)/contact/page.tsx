@@ -3,9 +3,8 @@
 import ContactScreen from '@/screens/ContactScreen';
 
 export const metadata = {
-  title: 'Contact – Nom entreprise',
-  description:
-    'Besoin d’informations ou d’un devis ? Contactez-nous via notre formulaire ou par téléphone.',
+  title: 'Contact – Studio Mind Production',
+  description: 'Contactez Studio Mind Production pour parler de votre projet.',
   alternates: {
     canonical: '/contact',
   },

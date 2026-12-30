@@ -3,7 +3,7 @@
 import PolicyScreen from '@/screens/legal/PolicyScreen';
 
 export const metadata = {
-  title: 'Politique de confidentialité – Nom entreprise',
+  title: 'Politique de confidentialité – Studio Mind Production',
   description:
     'Découvrez comment nous collectons, utilisons et protégeons vos données personnelles.',
   alternates: {

@@ -4,7 +4,7 @@ import Button from '@/components/ui/Button';
 import '../thank-you.css';
 
 export const metadata = {
-  title: 'Message envoyé – Nom de la société',
+  title: 'Message envoyé – Studio Mind Production',
 };
 
 export default function ThankYouPage() {

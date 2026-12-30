@@ -3,16 +3,15 @@
 import { SITE_URL } from '@/config/site';
 
 export const metadata = {
-  title: 'Site Vitrine – Titre de votre entreprise',
-  description:
-    'Site vitrine professionnel pour mettre en valeur votre activité. Modèle personnalisable pour indépendants, TPE ou entreprises.',
+  title: 'Studio Mind Production',
+  description: 'Donnez vie à votre son. Studio d’enregistrement à Villegouge.',
   metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'Titre de votre entreprise',
-    description: 'Présentez votre entreprise avec un site moderne, clair et responsive.',
+    title: 'Studio Mind Production',
+    description: 'Donnez vie à votre son. Studio d’enregistrement à Villegouge.',
     url: '/',
     type: 'website',
     images: [
@@ -20,14 +19,14 @@ export const metadata = {
         url: '/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Titre de votre entreprise',
+        alt: 'Studio Mind Production',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Titre de votre entreprise',
-    description: 'Site vitrine professionnel pour votre activité.',
+    title: 'Studio Mind Production',
+    description: 'Donnez vie à votre son. Studio d’enregistrement à Villegouge.',
     images: ['/og-image.jpg'],
   },
   icons: {

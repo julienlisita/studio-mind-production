@@ -27,14 +27,12 @@ export default function PolicyScreen() {
           <h2 className="text-xl font-semibold">1. Données collectées</h2>
           <p>
             Nous recueillons uniquement les informations nécessaires au traitement de vos demandes
-            via les formulaires présents sur le site (contact, demande d’information, candidature,
-            etc.) :
+            via le formulaire de contact du site :
           </p>
           <ul className="list-disc list-inside space-y-1">
             <li>Nom et prénom</li>
             <li>Adresse e-mail et/ou téléphone</li>
             <li>Objet et contenu de votre message</li>
-            <li>CV et lettre de motivation (le cas échéant pour les candidatures)</li>
           </ul>
 
           {/* 2. Finalités du traitement */}
@@ -42,7 +40,6 @@ export default function PolicyScreen() {
           <p>Vos données sont utilisées uniquement pour :</p>
           <ul className="list-disc list-inside space-y-1">
             <li>Répondre à vos demandes d’information ou de contact</li>
-            <li>Étudier votre candidature le cas échéant</li>
           </ul>
           <p className="mt-1">
             Aucune donnée n’est vendue ni utilisée à des fins commerciales sans votre consentement
