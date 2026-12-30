@@ -1,0 +1,61 @@
+.studio-place {
+  overflow: hidden;
+  background: var(--color-anthracite);
+}
+
+.studio-text {
+  color: var(--color-text-soft);
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.studio-text--small {
+  font-size: 18px;
+}
+
+.studio-room__title {
+  margin-top: 26px;
+  font-size: 30px;
+  font-stretch: 112%;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.studio-room__text {
+  max-width: 520px;
+  margin-top: 12px;
+  color: var(--color-text-soft);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.studio-gear {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-night);
+}
+
+.studio-artist {
+  overflow: hidden;
+  background: var(--color-stage);
+}
+
+.studio-artist__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--color-stage) 4%, rgb(var(--rgb-stage) / 0) 48%);
+}
+
+@media (min-width: 1081px) {
+  .studio-artist__veil {
+    background:
+      linear-gradient(
+        90deg,
+        var(--color-stage) 0%,
+        rgb(var(--rgb-stage) / 0) 14%,
+        rgb(var(--rgb-stage) / 0) 66%,
+        var(--color-stage) 98%
+      ),
+      linear-gradient(0deg, var(--color-stage) 0%, rgb(var(--rgb-stage) / 0) 24%);
+  }
+}

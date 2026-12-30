@@ -1,0 +1,61 @@
+.personal-track {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 18px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.personal-track__thumb {
+  position: relative;
+  display: block;
+  grid-row: 1 / 3;
+  width: 76px;
+  height: 76px;
+}
+
+.personal-track__title {
+  display: block;
+  font-size: 24px;
+  transition: color 0.2s;
+}
+
+.personal-track:hover .personal-track__title {
+  color: var(--color-blue-link);
+}
+
+.personal-track__type {
+  display: block;
+  margin-top: 5px;
+  color: var(--color-silver);
+  font-size: 16px;
+}
+
+.personal-track__action {
+  display: inline-flex;
+  grid-column: 2;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+@media (min-width: 1081px) {
+  .personal-track {
+    grid-template-columns: 76px minmax(0, 1fr) auto;
+    gap: 22px;
+  }
+
+  .personal-track__thumb {
+    grid-row: auto;
+  }
+
+  .personal-track__title {
+    font-size: 28px;
+  }
+
+  .personal-track__action {
+    grid-column: auto;
+  }
+}
