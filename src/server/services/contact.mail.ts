@@ -1,101 +1,54 @@
-// src/server/services/contact.mail.ts
+import { site } from '@/data/site';
+import { composeLetter, type ContactValues } from '@/lib/contact';
 
-const brevoApiKey = process.env.BREVO_API_KEY;
-const mailSenderEmail = process.env.MAIL_SENDER_EMAIL;
-const contactNotificationEmail =
-  process.env.CONTACT_NOTIFICATION_EMAIL ?? process.env.ADMIN_NOTIFICATION_EMAIL;
+const escapeHtml = (value: string) =>
+  value.replace(
+    /[&<>"']/g,
+    (char) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char] as string
+  );
 
-type SendContactAdminEmailInput = {
-  civilite?: string;
-  prenom: string;
-  nom: string;
-  email: string;
-  message: string;
-  adminEmailOverride?: string;
-};
+/** Envoie le message au studio par l'API Brevo. Retourne `false` en cas d'échec. */
+export async function sendContactEmail(values: ContactValues): Promise<boolean> {
+  const apiKey = process.env.BREVO_API_KEY;
+  const sender = process.env.MAIL_SENDER_EMAIL;
+  const recipient =
+    process.env.CONTACT_NOTIFICATION_EMAIL || process.env.ADMIN_NOTIFICATION_EMAIL || site.email;
 
-export async function sendContactAdminEmail({
-  civilite,
-  prenom,
-  nom,
-  email,
-  message,
-  adminEmailOverride,
-}: SendContactAdminEmailInput): Promise<boolean> {
-  if (!brevoApiKey) {
-    console.warn('[sendContactAdminEmail] BREVO_API_KEY manquante, email non envoyé');
+  if (!apiKey || !sender) {
+    console.warn('[contact] BREVO_API_KEY ou MAIL_SENDER_EMAIL manquante, e-mail non envoyé');
     return false;
   }
 
-  if (!mailSenderEmail) {
-    console.warn('[sendContactAdminEmail] MAIL_SENDER_EMAIL manquante, email non envoyé');
-    return false;
-  }
-
-  const targetAdminEmail = adminEmailOverride ?? contactNotificationEmail;
-  if (!targetAdminEmail) {
-    console.warn(
-      '[sendContactAdminEmail] CONTACT_NOTIFICATION_EMAIL/ADMIN_NOTIFICATION_EMAIL manquante'
-    );
-    return false;
-  }
-
-  const fullName = `${prenom} ${nom}`;
-  const displayName = civilite ? `${civilite} ${fullName}` : fullName;
-
-  const htmlContent = `
-    <h2>Nouvelle demande de contact</h2>
-    <p><strong>De :</strong> ${displayName}</p>
-    <p><strong>Email :</strong> ${email}</p>
-    <p><strong>Message :</strong><br/>${message.replace(/\n/g, '<br/>')}</p>
-    <hr />
-    <p>Email envoyé automatiquement depuis le formulaire de contact.</p>
-  `;
-
-  const textContent = [
-    'Nouvelle demande de contact',
-    '',
-    `De : ${displayName}`,
-    `Email : ${email}`,
-    '',
-    'Message :',
-    message,
-    '',
-    'Email envoyé automatiquement depuis le formulaire de contact.',
-  ].join('\n');
+  const letter = composeLetter(values);
+  const name = values.name.trim();
 
   try {
     const response = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
       headers: {
-        'api-key': brevoApiKey,
+        'api-key': apiKey,
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
       body: JSON.stringify({
-        sender: {
-          name: 'Contact',
-          email: mailSenderEmail,
-        },
-        to: [{ email: targetAdminEmail }],
-        replyTo: { email, name: displayName },
-        subject: 'Nouveau message – Formulaire de contact',
-        htmlContent,
-        textContent,
+        sender: { name: site.name, email: sender },
+        to: [{ email: recipient }],
+        replyTo: { email: values.email.trim(), name },
+        subject: `Nouveau message du site : ${values.need}`,
+        textContent: letter,
+        htmlContent: `<p style="white-space:pre-line">${escapeHtml(letter)}</p>`,
       }),
+      signal: AbortSignal.timeout(10_000),
     });
 
     if (!response.ok) {
-      const errorText = await response.text().catch(() => '');
-      console.error('[sendContactAdminEmail] Brevo HTTP error', response.status, errorText);
+      console.error('[contact] erreur HTTP Brevo', response.status);
       return false;
     }
-
-    const json = await response.json().catch(() => null);
-    console.log('[sendContactAdminEmail] email envoyé via Brevo', json);
     return true;
-  } catch (err) {
-    console.error('[sendContactAdminEmail] erreur réseau ou Brevo', err);
+  } catch (error) {
+    console.error('[contact] erreur réseau Brevo', error);
     return false;
   }
 }

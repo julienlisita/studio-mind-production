@@ -1,56 +1,56 @@
-// src/app/(site)/contact/actions.ts
-
 'use server';
 
+import { headers } from 'next/headers';
 import { z } from 'zod';
-import { redirect } from 'next/navigation';
-import { sendContactAdminEmail } from '@/server/services/contact.mail';
+import {
+  CONTACT_FIELDS,
+  getFieldError,
+  MAX_LENGTH,
+  type ContactErrors,
+  type ContactField,
+} from '@/lib/contact';
+import { sendContactEmail } from '@/server/services/contact.mail';
+import { isRateLimited } from '@/server/services/rate-limit';
+
+export type ContactResult =
+  { status: 'sent' } | { status: 'invalid'; errors: ContactErrors } | { status: 'failed' };
+
+const field = (name: ContactField) =>
+  z
+    .string()
+    .max(MAX_LENGTH[name], 'Ce texte est trop long.')
+    .superRefine((value, context) => {
+      const message = getFieldError(name, value);
+      if (message) context.addIssue({ code: 'custom', message });
+    });
 
 const schema = z.object({
-  civilite: z
-    .union([z.string(), z.null(), z.undefined()])
-    .transform((v) => (typeof v === 'string' && v.trim() !== '' ? v : undefined)),
-  prenom: z.string().min(1, 'Prénom requis'),
-  nom: z.string().min(1, 'Nom requis'),
-  email: z.string().email('Email invalide'),
-  message: z.string().min(10, 'Message trop court'),
-  company: z.string().optional(), // honeypot
+  name: field('name'),
+  need: field('need'),
+  project: field('project'),
+  link: field('link'),
+  email: field('email'),
+  phone: field('phone'),
 });
 
-export async function sendContact(formData: FormData): Promise<void> {
-  // Honeypot
-  if (formData.get('company')) {
-    console.warn('[sendContact] spam détecté via honeypot');
-    redirect('/thank-you');
-  }
+export async function sendContact(formData: FormData): Promise<ContactResult> {
+  // Piège à robots : un champ invisible qu'un visiteur ne remplit pas.
+  if (formData.get('website_check')) return { status: 'sent' };
 
-  const parsed = schema.safeParse({
-    civilite: formData.get('civilite'),
-    prenom: formData.get('prenom'),
-    nom: formData.get('nom'),
-    email: formData.get('email'),
-    message: formData.get('message'),
-    company: formData.get('company'),
-  });
-
+  const parsed = schema.safeParse(
+    Object.fromEntries(CONTACT_FIELDS.map((name) => [name, formData.get(name) ?? '']))
+  );
   if (!parsed.success) {
-    console.error('[sendContact] validation error', parsed.error.flatten());
-    redirect('/contact?error=validation');
+    const errors: ContactErrors = {};
+    for (const issue of parsed.error.issues) {
+      errors[issue.path[0] as ContactField] ??= issue.message;
+    }
+    return { status: 'invalid', errors };
   }
 
-  const data = parsed.data;
+  const requestHeaders = await headers();
+  const ip = requestHeaders.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+  if (isRateLimited(ip)) return { status: 'failed' };
 
-  try {
-    await sendContactAdminEmail({
-      civilite: data.civilite,
-      prenom: data.prenom,
-      nom: data.nom,
-      email: data.email,
-      message: data.message,
-    });
-  } catch (err) {
-    console.error('[sendContact] error while sending email', err);
-  }
-
-  redirect('/thank-you');
+  return { status: (await sendContactEmail(parsed.data)) ? 'sent' : 'failed' };
 }

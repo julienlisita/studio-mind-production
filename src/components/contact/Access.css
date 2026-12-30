@@ -1,0 +1,204 @@
+.access {
+  overflow: hidden;
+}
+
+/* Le nom de la commune occupe toute la largeur. */
+.access__city {
+  margin-left: -0.02em;
+  font-size: 10.9vw;
+  letter-spacing: -0.045em;
+  line-height: 0.86;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.access__details {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 30px;
+  min-width: 0;
+}
+
+.access__lead {
+  max-width: 600px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+
+.access__details dl {
+  border-top: 2px solid var(--color-black);
+}
+
+.access__details dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 24px;
+  min-height: 66px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-black);
+}
+
+.access__details dt {
+  font-size: 17px;
+}
+
+.access__details dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 30px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.access__details a,
+.access__details a:hover {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-black);
+  text-decoration: underline 2px;
+  text-underline-offset: 5px;
+}
+
+.access__details a:hover {
+  text-decoration-thickness: 4px;
+}
+
+.map {
+  position: relative;
+  display: block;
+  height: 480px;
+  margin: 0 -24px;
+  overflow: hidden;
+  background: var(--color-anthracite);
+  color: var(--color-white);
+}
+
+.map__canvas {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1080px;
+  margin-left: -540px;
+}
+
+.map__canvas img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+
+.map__canvas span {
+  position: absolute;
+  color: var(--color-text-soft);
+  font-size: 16px;
+  font-weight: 550;
+  text-shadow:
+    0 0 5px var(--color-anthracite),
+    0 0 5px var(--color-anthracite),
+    0 0 5px var(--color-anthracite);
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+
+.map__canvas span[data-main='true'] {
+  color: var(--color-white);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.map__canvas span.map__pin {
+  width: 18px;
+  height: 18px;
+  background: var(--color-blue);
+  box-shadow: 0 0 0 7px rgb(var(--rgb-blue) / 0.28);
+}
+
+.map__canvas span.map__tag {
+  padding: 10px 14px;
+  background: var(--color-blue);
+  color: var(--color-on-blue);
+  font-size: 17px;
+  font-weight: 700;
+  text-shadow: none;
+  transform: translate(24px, -50%);
+}
+
+.map__open {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px;
+  background: var(--color-white);
+  color: var(--color-black);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.map:hover {
+  color: var(--color-white);
+}
+
+.map:hover .map__open {
+  background: var(--color-blue);
+}
+
+.map__credit {
+  font-size: 14px;
+}
+
+.map__credit a,
+.map__credit a:hover {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-black);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .map__canvas span[data-secondary='true'] {
+    display: none;
+  }
+}
+
+@media (min-width: 1081px) {
+  .access__city {
+    font-size: min(calc((100vw - 128px) * 0.1242), 163px);
+  }
+
+  .access__details {
+    gap: 40px;
+  }
+
+  .access__lead {
+    font-size: 30px;
+  }
+
+  .access__details dl > div {
+    grid-template-columns: 140px minmax(0, 1fr);
+    padding: 8px 0;
+  }
+
+  .map {
+    height: 640px;
+    margin: 0;
+  }
+
+  .map__canvas {
+    width: 1440px;
+    margin-left: -720px;
+  }
+}
